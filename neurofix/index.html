@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEUROFIX — BRAIN FRIEND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><script>document.documentElement.dataset.theme=localStorage.getItem('nf_theme')||'light'</script></head>
+<body>
+<section id="login" class="login">
+  <div class="hero"><img src="assets/neurofix-logo.webp" alt="NEUROFIX Brain Friend logo" class="logo">
+    <h1 data-i18n="intro_h">A calm companion for memory care</h1><p data-i18n="intro_p">Medication, routines and personal memories in one place — for patients and the people who care for them.</p></div>
+  <div class="panel">
+    <label class="lang"><span data-i18n="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
+    <div class="roles" role="tablist"><button class="role on" data-role="patient" id="rp"><b>🧓</b><span data-i18n="l_patient">Login as Patient</span></button><button class="role" data-role="caregiver" id="rc"><b>🤝</b><span data-i18n="l_care">Login as Caregiver</span></button></div>
+    <form id="loginForm" novalidate>
+      <label><span data-i18n="email">Email or username</span><input id="em" autocomplete="username"></label>
+      <label><span data-i18n="pass">Password</span><span class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" id="showPw" data-i18n="show">Show</button></span></label>
+      <p id="formMsg" class="msg" role="alert"></p>
+      <button class="primary" data-i18n="signin">Sign in</button>
+      <div class="links"><a href="#" id="regLink" data-i18n="register">Create account</a><a href="#" id="forgotLink" data-i18n="forgot">Forgot password?</a></div>
+    </form>
+    <p class="note" data-i18n="demo_auth">Demo sign-in: any valid email and a password of 6+ characters. Real authentication will be added by the backend.</p>
+  </div>
+</section>
+<div id="app" class="app" hidden>
+  <aside class="side" id="side"><img src="assets/neurofix-logo.webp" alt="NEUROFIX" class="slogo"><nav id="nav"></nav></aside>
+  <div class="main"><header class="top"><button id="menuBtn" class="menu" aria-label="Menu">☰</button><span id="who"></span><select id="langSel2" aria-label="Language"></select></header><main id="view" tabindex="-1"></main></div>
+</div>
+<div id="alertBar" class="alertbar" role="alert" hidden></div>
+<div id="modal" class="modal" hidden><div class="card" role="dialog" aria-modal="true" id="modalBody"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
